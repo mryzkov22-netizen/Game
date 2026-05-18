@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon-Style Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Battle UI -->
+        <div id="battle-ui" class="hidden">
+            <div id="battle-scene">
+                <div id="enemy-pokemon">
+                    <img id="enemy-sprite" src="" alt="Enemy Pokemon">
+                    <div id="enemy-info">
+                        <span id="enemy-name"></span>
+                        <div id="enemy-hp-bar">
+                            <div id="enemy-hp-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="player-pokemon">
+                    <img id="player-sprite" src="" alt="Player Pokemon">
+                    <div id="player-info">
+                        <span id="player-name"></span>
+                        <div id="player-hp-bar">
+                            <div id="player-hp-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="battle-menu">
+                <div id="battle-dialog">
+                    <p id="battle-text">What will you do?</p>
+                </div>
+                <div id="battle-options">
+                    <button id="btn-fight">Fight</button>
+                    <button id="btn-bag">Bag</button>
+                    <button id="btn-run">Run</button>
+                </div>
+                <div id="fight-options" class="hidden">
+                    <button class="move-btn" data-move="tackle">Tackle</button>
+                    <button class="move-btn" data-move="scratch">Scratch</button>
+                    <button class="move-btn" data-move="ember">Ember</button>
+                    <button class="move-btn" data-move="vine-whip">Vine Whip</button>
+                </div>
+                <div id="bag-options" class="hidden">
+                    <button id="btn-use-potion">Potion</button>
+                    <button id="btn-use-berry">Berry</button>
+                    <button id="btn-back">Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dialog Box -->
+        <div id="dialog-box" class="hidden">
+            <p id="dialog-text"></p>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <h1>Pokemon Adventure</h1>
+            <p>Press any arrow key to start</p>
+            <p>Choose your starter:</p>
+            <div id="starter-selection">
+                <button data-pokemon="bulbasaur">Bulbasaur</button>
+                <button data-pokemon="charmander">Charmander</button>
+                <button data-pokemon="squirtle">Squirtle</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
