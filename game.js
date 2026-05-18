@@ -460,9 +460,11 @@ let currentBattle = null;
 function startBattle(trainer) {
     gameState.inBattle = true;
     
-    const enemyPokemonData = { ...POKEMON_DATA[trainer.pokemon[0].species] };
+    const enemySpecies = trainer.pokemon[0].species;
+    const enemyPokemonData = { ...POKEMON_DATA[enemySpecies] };
     enemyPokemonData.level = trainer.pokemon[0].level;
     enemyPokemonData.maxHp = enemyPokemonData.hp;
+    enemyPokemonData.species = enemySpecies;
     
     currentBattle = {
         trainer: trainer,
@@ -487,20 +489,25 @@ function updateBattleDisplay() {
     const { enemyPokemon } = currentBattle;
     const playerPokemon = gameState.pokemon;
     
+    // Get species from pokemon data (name is capitalized, species is lowercase)
+    const getSpeciesFromName = (name) => {
+        return Object.keys(POKEMON_DATA).find(key => 
+            POKEMON_DATA[key].name.toLowerCase() === name.toLowerCase()
+        );
+    };
+    
     // Enemy
     document.getElementById('enemy-name').textContent = `${enemyPokemon.name} Lv.${enemyPokemon.level}`;
-    document.getElementById('enemy-sprite').src = SPRITES.pokemon[Object.keys(SPRITES.pokemon).find(k => 
-        SPRITES.pokemon[k].front.includes(enemyPokemon.name.toLowerCase())
-    )]?.front || SPRITES.pokemon.bulbasaur.front;
+    const enemySpecies = enemyPokemon.species || getSpeciesFromName(enemyPokemon.name);
+    document.getElementById('enemy-sprite').src = SPRITES.pokemon[enemySpecies]?.front || SPRITES.pokemon.bulbasaur.front;
     
     const enemyHpPercent = (enemyPokemon.hp / enemyPokemon.maxHp) * 100;
     document.getElementById('enemy-hp-fill').style.width = `${Math.max(0, enemyHpPercent)}%`;
     
     // Player
     document.getElementById('player-name').textContent = `${playerPokemon.name} Lv.${playerPokemon.level}`;
-    document.getElementById('player-sprite').src = SPRITES.pokemon[Object.keys(SPRITES.pokemon).find(k => 
-        SPRITES.pokemon[k].back.includes(playerPokemon.name.toLowerCase())
-    )]?.back || SPRITES.pokemon.bulbasaur.back;
+    const playerSpecies = playerPokemon.species || getSpeciesFromName(playerPokemon.name);
+    document.getElementById('player-sprite').src = SPRITES.pokemon[playerSpecies]?.back || SPRITES.pokemon.bulbasaur.back;
     
     const playerHpPercent = (playerPokemon.hp / playerPokemon.maxHp) * 100;
     document.getElementById('player-hp-fill').style.width = `${Math.max(0, playerHpPercent)}%`;
@@ -742,7 +749,7 @@ function animate() {
             if (gameState.currentMap === 'route' && Math.random() < 0.15) {
                 const wildPokemon = pokemonList.filter(p => p !== 'bulbasaur' && p !== 'charmander' && p !== 'squirtle');
                 const randomSpecies = wildPokemon[Math.floor(Math.random() * wildPokemon.length)];
-                const wildData = { ...POKEMON_DATA[randomSpecies], level: Math.floor(Math.random() * 3) + 3 };
+                const wildData = { ...POKEMON_DATA[randomSpecies], level: Math.floor(Math.random() * 3) + 3, species: randomSpecies };
                 
                 currentBattle = {
                     trainer: null,
